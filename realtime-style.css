@@ -1,0 +1,100 @@
+/* Responsive Table Style */
+/* .table-responsive {
+  border-radius: 1rem;
+  box-shadow: 0 8px 20px #000000;
+  width: 100%;
+  overflow-x: hidden; 
+  -webkit-overflow-scrolling: touch;
+  padding: 0 10px; 
+  box-sizing: border-box;
+} */
+
+table {
+  box-shadow: 0 8px 20px #0c969c;
+  width: 95%; /* Ubah dari 100% ke 90% */
+  margin: 20px auto; /* Biar tengah & ada jarak kiri kanan */
+  border-collapse: collapse;
+  background-color: rgb(255, 255, 255);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #0c969c;
+  color: white;
+  font-weight: bold;
+}
+
+/* Emoji on header */
+th:nth-child(1)::before {
+  content: "🌡️ ";
+}
+th:nth-child(2)::before {
+  content: "💧 ";
+}
+th:nth-child(3)::before {
+  content: "🌱 ";
+}
+th:nth-child(4)::before {
+  content: "⏰ ";
+}
+
+/* Responsif tambahan */
+@media (max-width: 768px) {
+  .table-responsive {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  th,
+  td {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+    width: 100%;
+    /* box-shadow: 0 8px 20px #ff6b81; */
+  }
+
+  thead {
+    display: none; /* Sembunyikan header di mobile */
+  }
+
+  td {
+    text-align: left;
+    padding: 10px;
+    position: relative;
+    padding-left: 50%;
+    font-size: 14px;
+    border-bottom: none;
+  }
+
+  td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    font-weight: bold;
+    color: #0c969c;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
